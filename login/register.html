@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册</title>
+    <link rel="stylesheet" type="text/css" href="./css/login.css">
+</head>
+<body>
+    <script type="text/javascript" src="./js/jQuery.js"></script>
+    <div>
+        <h1>注册界面</h1>
+        <p>用户名：</p>
+        <input type="text" placeholder="请输入用户名" id="register_name">
+        <p>密码：</p>
+        <input type="password" placeholder="请输入密码" id="register_password">
+        <br>
+        <input type="password" placeholder="请再次输入密码" id="register_password2">
+        <a href="index.html">已有账户，前往登录！</a>
+        <br>
+        <input type="submit" value="注册" id="register_submit" onclick="register()" class="button">
+    </div>
+
+    <script>
+        function register(){
+            var register_name = document.getElementById("register_name").value;
+            var register_password = document.getElementById("register_password").value;
+            var register_password2 = document.getElementById("register_password2").value;
+            if (register_password == register_password2){
+                $.ajax({
+                    type:"GET",
+                    url:"http://localhost:8081/hp/register",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'My-Custom-Header': 'my-custom-value'
+                    },
+                    //拼接的参数
+                    data: {       
+                        "registerName": register_name,
+                        "registerPassword":register_password
+                    },
+                    //返回的结果
+                    success: function(data) {   
+                        alert("注册成功");
+                        window.location.href = "login.html";
+                    },
+                    error: function(data) {
+                    alert("提交失败" + JSON.stringify(data));
+                    }
+                })
+            }else{
+                alert("第二个密码输入错误");
+            }
+        }
+    </script>
+</body>
+</html>

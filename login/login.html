@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录页面</title>
+    <link rel="stylesheet" type="text/css" href="./css/login.css">
+</head>
+<body>
+    <script type="text/javascript" src="./js/jQuery.js"></script>
+    <div>
+        <h1>登录界面</h1>
+        <p>用户名：</p>
+        <input type="text" placeholder="请输入用户名" id="index_name">
+        <p>密码：</p>
+        <input type="password" placeholder="请输入密码" id="index_password">
+        <a href="register.html">没有账户，注册一个！</a>
+        <br>
+        <input type="submit" value="登录" id="index_submit" onclick="log_on()">
+    </div>
+
+    <script>
+        function log_on(){
+            var index_name = document.getElementById("index_name").value;
+            var index_password = document.getElementById("index_password").value;
+            $.ajax({
+                type:"GET",
+                url:"http://localhost:8081/hp/login",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'My-Custom-Header': 'my-custom-value'
+                },
+                //拼接的参数
+                data: {       
+                    "loginName": index_name,
+                    "loginPassword":index_password
+                },
+                //返回的结果
+                success: function(data) {   
+                    if(data){
+                        window.location.href = "project.html";
+                    }else{
+                        alert("登录失败，密码或用户名不正确");
+                    }
+                    
+                },
+                error: function(data) {
+                    alert("登录失败" + JSON.stringify(data));
+                }
+            })
+        }
+    </script>
+</body>
+</html>
